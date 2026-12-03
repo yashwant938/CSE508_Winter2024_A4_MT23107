@@ -2,9 +2,9 @@
 
 Can a generated title match a reviewer’s wording and still miss the product? Both models called a syrup **pump** “Great syrup.” Explore that failure and 511 other held-out reviews, or run the models on a new example.
 
-**[Download the offline explorer](https://github.com/yashwant938/CSE508_Winter2024_A4_MT23107/raw/refs/heads/main/demo/review-lab.html)** · [Three-minute walkthrough](WALKTHROUGH.md) · [Run new reviews](WALKTHROUGH.md#run-a-new-review-through-both-models) · [Benchmark report](results/t5-comparison/REPORT.md)
+**[Download the offline explorer](https://github.com/yashwant938/CSE508_Winter2024_A4_MT23107/raw/refs/heads/main/demo/review-lab.zip)** · [Three-minute walkthrough](WALKTHROUGH.md) · [Run new reviews](WALKTHROUGH.md#run-a-new-review-through-both-models) · [Benchmark report](results/t5-comparison/REPORT.md)
 
-Open the downloaded HTML file in a browser. If you see source text, save it as `review-lab.html` first. The explorer uses recorded predictions and runs entirely offline.
+Extract the ZIP and open `review-lab.html` in a browser. The explorer uses recorded predictions and runs entirely offline.
 
 | What you can do | How it works |
 | --- | --- |

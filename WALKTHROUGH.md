@@ -4,7 +4,7 @@
 
 “I compared a decoder-only model and an encoder-decoder model on short review titles. Both improved average title overlap over copying the first 16 words. Then I checked what shoppers would actually learn from those titles. That changed how I would evaluate the next version.”
 
-[Download Review Lab](https://github.com/yashwant938/CSE508_Winter2024_A4_MT23107/raw/refs/heads/main/demo/review-lab.html) and open the saved HTML file in a browser. If the browser displays source, save the file as `review-lab.html`. It works offline and uses recorded predictions. No model installation is needed.
+[Download Review Lab](https://github.com/yashwant938/CSE508_Winter2024_A4_MT23107/raw/refs/heads/main/demo/review-lab.zip) and extract the ZIP. Open `review-lab.html` in a browser. It works offline and uses recorded predictions. No model installation is needed.
 
 ## 2. Demonstrate one failure
 

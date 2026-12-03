@@ -1,5 +1,6 @@
 """Build the portable review explorer from the frozen comparison artifacts."""
 import json
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from pathlib import Path
 
 from score_detail_audit import score_audit
@@ -34,4 +35,7 @@ def render(rows):
 
 
 if __name__ == "__main__":
-    (DEMO / "review-lab.html").write_text(render(records()), encoding="utf8", newline="\n")
+    page = render(records()).encode("utf8")
+    (DEMO / "review-lab.html").write_bytes(page)
+    with ZipFile(DEMO / "review-lab.zip", "w") as archive:
+        archive.writestr(ZipInfo("review-lab.html"), page, compress_type=ZIP_DEFLATED)

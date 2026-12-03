@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from zipfile import ZipFile
 
 from build_demo import DEMO, records, render
 from predict import checkpoint, compare
@@ -10,7 +11,11 @@ from predict import checkpoint, compare
 
 class DemoTests(unittest.TestCase):
     def test_portable_file_is_current(self):
-        self.assertEqual((DEMO / "review-lab.html").read_text(encoding="utf8"), render(records()))
+        expected = render(records())
+        self.assertEqual((DEMO / "review-lab.html").read_text(encoding="utf8"), expected)
+        with ZipFile(DEMO / "review-lab.zip") as archive:
+            self.assertEqual(archive.namelist(), ["review-lab.html"])
+            self.assertEqual(archive.read("review-lab.html"), expected.encode("utf8"))
 
     def test_audits_join_by_row_and_system(self):
         rows = records()

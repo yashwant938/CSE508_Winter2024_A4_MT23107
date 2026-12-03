@@ -6,3 +6,5 @@ runs/
 *.pt
 *.zip
 .hf-cache/
+
+!demo/review-lab.zip
