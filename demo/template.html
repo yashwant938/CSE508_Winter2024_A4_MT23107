@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review Lab · Comparing short summaries</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10141c;color:#f0f3fa;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:30px 24px 50px}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #39414e;padding-bottom:16px}small,.muted,label{color:#b8c4d5}small{font-size:14px}
+.kicker{color:#ff968a;font:bold 12px/1.6 monospace;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.045em;line-height:1.08;margin:26px 0 10px}
+h2{font-size:21px;letter-spacing:-.02em;margin:0 0 6px}p{margin:7px 0 14px}
+.grid,.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.controls{grid-template-columns:2fr 1.4fr 1fr;align-items:end}
+article,section{border:1px solid #384251;border-radius:14px;padding:20px;background:#19212d;overflow-wrap:anywhere}
+article{border-top:3px solid var(--accent)}strong.score{color:var(--accent);font:600 30px monospace}
+button,input,select{font:inherit;color:inherit;background:#101620;border:1px solid #657285;border-radius:8px;padding:9px 12px;max-width:100%}
+input,select{width:100%;margin-top:5px;color:#f0f3fa}button{cursor:pointer}button:hover{border-color:white}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #ffbf7d;outline-offset:3px}.primary{background:#ffab96;color:#231512;border-color:transparent;font-weight:650}
+.track{background:#323c49;height:7px;border-radius:5px;margin:12px 0}.bar{height:100%;background:var(--accent);border-radius:5px}
+nav{margin:18px 0}summary{cursor:pointer;color:#a6dadb}li{margin:8px 0}.title{font-size:19px;font-weight:600}
+#review{max-height:240px;overflow:auto}footer{margin-top:20px}output{display:block;margin-top:10px;color:#9ae2cc}
+@media(max-width:720px){main{padding:18px 14px}.grid,.controls{grid-template-columns:1fr;gap:10px}article,section{padding:15px}.overview{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.overview article{padding:9px}.overview h2{font-size:15px}.overview strong.score{font-size:clamp(16px,4vw,23px)}}
+</style></head><body><main>
+<header><b class="kicker">Review Lab &nbsp; / &nbsp; NLP</b><small>Amazon Fine Food Reviews · Saved predictions</small></header>
+<h1>What did the title miss?</h1>
+<p class="muted">Compare two fine-tuned models with the first 16 words of each review. Start with the syrup pump and check which title names the product.</p>
+<div class="controls">
+<label>Search text or row ID<input id="search" type="search" placeholder="Try pump, coffee or 38556"></label>
+<label>Review group<select id="group"><option value="all">All reviews</option><option value="audit">Audited reviews</option><option value="flag">Unsupported or contradicted claim</option><option value="gpt">GPT-2 beats T5</option><option value="t5">T5 beats GPT-2</option><option value="tie">Models tie</option><option value="base">Baseline beats both</option></select></label>
+<label>Title overlap<select id="metric"><option value="rougeL">ROUGE-L F1</option><option value="rouge1">ROUGE-1 F1</option></select></label>
+</div>
+<div class="line"><b id="count" aria-live="polite"></b><button id="reset">Reset to pump example</button></div>
+<div class="grid overview" id="means"></div>
+<p class="muted" id="wins"></p>
+<div id="detail">
+<nav aria-label="Review navigation"><div><button id="prev">← Previous</button> <button id="next">Next →</button></div><b id="position" aria-live="polite"></b><button id="save">Export selection ↓</button></nav>
+<section><div class="kicker" id="row"></div><p id="review" tabindex="0"></p><small>Original title</small><h2 id="reference"></h2><div id="facts"></div></section>
+<div class="grid" id="cards"></div>
+<section><h2>Try your own title</h2><label>Score your wording against the original title. This measures word overlap and cannot check factual support.<input id="candidate" maxlength="320" placeholder="Type a title"></label><output id="result" aria-live="polite"></output></section>
+</div>
+<footer class="muted">Means and win counts follow your filters. Bars run from 0 to 1. Ties compare the two models on the selected metric. Filtered results are exploratory. Only 24 reviews have annotations, from one agent without independent review. Everything runs locally. This viewer replays saved outputs.</footer>
+</main><script id="data" type="application/json"><!--DATA--></script><script>/*APP*/</script></body></html>

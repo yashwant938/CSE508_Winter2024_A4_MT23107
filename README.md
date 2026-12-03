@@ -1,9 +1,26 @@
-# GPT-2 Review Summarization
+# Review Lab · GPT-2 vs. T5-small
 
-A reproducible fine-tuning and evaluation experiment for short summaries of
-Amazon Fine Food Reviews, extending the original CSE508 assignment.
+Can a generated title match a reviewer’s wording and still miss the product? Both models called a syrup **pump** “Great syrup.” Explore that failure and 511 other held-out reviews, or run the models on a new example.
 
-## New: T5 comparison and product-detail audit
+**[Download the offline explorer](https://github.com/yashwant938/CSE508_Winter2024_A4_MT23107/raw/refs/heads/main/demo/review-lab.html)** · [Three-minute walkthrough](WALKTHROUGH.md) · [Run new reviews](WALKTHROUGH.md#run-a-new-review-through-both-models) · [Benchmark report](results/t5-comparison/REPORT.md)
+
+Open the downloaded HTML file in a browser. If you see source text, save it as `review-lab.html` first. The explorer uses recorded predictions and runs entirely offline.
+
+| What you can do | How it works |
+| --- | --- |
+| Compare 1,536 predictions | Search 512 reviews, switch between ROUGE-1 and ROUGE-L, and see means and pairwise wins change with your filters. |
+| Investigate factual errors | Inspect selected facts and claim evidence for 24 audited reviews. Export any selection as JSON. |
+| Test your own title | Edit the wording and see both overlap scores immediately. |
+| Generate from a new review | [Run the local Python CLI](predict.py) with both checkpoints. It verifies saved hashes and reports truncation, predictions, and optional reference scores. |
+
+<details>
+<summary><strong>Preview the explorer</strong></summary>
+
+![Review Lab showing the syrup pump example and three predictions](demo/preview.png)
+
+</details>
+
+## Held-out comparison
 
 Compared the saved GPT-2 checkpoint with **fine-tuned T5-small**, using the same
 6,000 training reviews, validation-only selection and **512 new test reviews**.
@@ -15,7 +32,7 @@ usually omitted selected product facts and sometimes introduced unsupported clai
 Higher title overlap does not establish factual or detailed summarization.
 
 [Full comparison and limitations](results/t5-comparison/REPORT.md) ·
-[Reproduce the comparison](COMPARISON.md) · [22 offline tests](tests/)
+[Reproduce the comparison](COMPARISON.md) · [28 offline Python tests](tests/) · [Browser checks](tests/browser.cjs)
 
 ## Original GPT-2 reproducibility work
 
