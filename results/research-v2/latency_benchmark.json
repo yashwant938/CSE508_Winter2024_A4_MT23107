@@ -1,0 +1,125 @@
+{
+  "schema_version": "2.0",
+  "environment": {
+    "timestamp_utc": "2026-12-06T15:52:43.391909+00:00",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "model": "entity_t5_small (60.5M params)",
+  "sample_size": 64,
+  "benchmarks": [
+    {
+      "device": "cuda",
+      "num_beams": 1,
+      "batch_size": 1,
+      "num_examples": 64,
+      "throughput_ex_per_sec": 7.92,
+      "p50_ms_per_example": 99.98,
+      "p95_ms_per_example": 229.49,
+      "peak_vram_mb": 900.63
+    },
+    {
+      "device": "cuda",
+      "num_beams": 1,
+      "batch_size": 4,
+      "num_examples": 64,
+      "throughput_ex_per_sec": 19.46,
+      "p50_ms_per_example": 43.09,
+      "p95_ms_per_example": 96.55,
+      "peak_vram_mb": 934.97
+    },
+    {
+      "device": "cuda",
+      "num_beams": 1,
+      "batch_size": 16,
+      "num_examples": 64,
+      "throughput_ex_per_sec": 48.4,
+      "p50_ms_per_example": 19.18,
+      "p95_ms_per_example": 28.15,
+      "peak_vram_mb": 1071.54
+    },
+    {
+      "device": "cuda",
+      "num_beams": 4,
+      "batch_size": 1,
+      "num_examples": 64,
+      "throughput_ex_per_sec": 4.74,
+      "p50_ms_per_example": 186.74,
+      "p95_ms_per_example": 392.93,
+      "peak_vram_mb": 922.03
+    },
+    {
+      "device": "cuda",
+      "num_beams": 4,
+      "batch_size": 4,
+      "num_examples": 64,
+      "throughput_ex_per_sec": 13.43,
+      "p50_ms_per_example": 72.96,
+      "p95_ms_per_example": 125.93,
+      "peak_vram_mb": 1018.97
+    },
+    {
+      "device": "cuda",
+      "num_beams": 4,
+      "batch_size": 16,
+      "num_examples": 64,
+      "throughput_ex_per_sec": 31.02,
+      "p50_ms_per_example": 30.77,
+      "p95_ms_per_example": 42.91,
+      "peak_vram_mb": 1424.75
+    },
+    {
+      "device": "cpu",
+      "num_beams": 1,
+      "batch_size": 1,
+      "num_examples": 64,
+      "throughput_ex_per_sec": 5.54,
+      "p50_ms_per_example": 156.57,
+      "p95_ms_per_example": 347.02,
+      "peak_vram_mb": 0.0
+    },
+    {
+      "device": "cpu",
+      "num_beams": 1,
+      "batch_size": 4,
+      "num_examples": 64,
+      "throughput_ex_per_sec": 7.29,
+      "p50_ms_per_example": 133.44,
+      "p95_ms_per_example": 242.32,
+      "peak_vram_mb": 0.0
+    },
+    {
+      "device": "cpu",
+      "num_beams": 1,
+      "batch_size": 16,
+      "num_examples": 64,
+      "throughput_ex_per_sec": 8.57,
+      "p50_ms_per_example": 118.25,
+      "p95_ms_per_example": 149.27,
+      "peak_vram_mb": 0.0
+    },
+    {
+      "device": "cpu",
+      "num_beams": 4,
+      "batch_size": 1,
+      "num_examples": 64,
+      "throughput_ex_per_sec": 2.99,
+      "p50_ms_per_example": 284.47,
+      "p95_ms_per_example": 594.92,
+      "peak_vram_mb": 0.0
+    },
+    {
+      "device": "cpu",
+      "num_beams": 4,
+      "batch_size": 4,
+      "num_examples": 64,
+      "throughput_ex_per_sec": 4.44,
+      "p50_ms_per_example": 201.87,
+      "p95_ms_per_example": 349.34,
+      "peak_vram_mb": 0.0
+    }
+  ]
+}

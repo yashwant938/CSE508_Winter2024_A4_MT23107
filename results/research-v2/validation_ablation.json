@@ -1,0 +1,322 @@
+{
+  "schema_version": "2.0",
+  "split": "validation",
+  "sample_size": 512,
+  "selection_rule": "Maximize 0.60 * faith_audit_score + 0.40 * rougeL strictly on validation split.",
+  "selected_rerank": {
+    "vanilla_t5_small": {
+      "name": "rerank_strict",
+      "alpha_entail": 0.35,
+      "beta_salience": 0.45,
+      "gamma_contra": 0.85
+    },
+    "entity_t5_small": {
+      "name": "rerank_strict",
+      "alpha_entail": 0.35,
+      "beta_salience": 0.45,
+      "gamma_contra": 0.85
+    }
+  },
+  "training_runs": {
+    "vanilla_t5_small": {
+      "mode": "vanilla_t5_small",
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "trainable_params": 60506624,
+      "train_examples": 6000,
+      "val_examples": 512,
+      "best_epoch": 2,
+      "best_val_nll": 3.3586930918193456,
+      "total_seconds": 265.99,
+      "peak_vram_mb": 1935.19,
+      "config": {
+        "base_model": "google-t5/t5-small",
+        "base_revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+        "seed": 20261206,
+        "t5_input_tokens": 512,
+        "target_tokens": 32,
+        "epochs": 2,
+        "batch_size": 8,
+        "gradient_accumulation": 2,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "warmup_fraction": 0.05,
+        "max_grad_norm": 1.0,
+        "evaluation_batch_size": 16
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_nll": 3.9646883470590506,
+          "val_nll": 3.3844247601461555,
+          "val_ppl": 29.50101767316438,
+          "seconds": 120.65,
+          "selected": true
+        },
+        {
+          "epoch": 2,
+          "train_nll": 3.5337766298119226,
+          "val_nll": 3.3586930918193456,
+          "val_ppl": 28.75159062555954,
+          "seconds": 141.64,
+          "selected": true
+        }
+      ],
+      "checkpoint_sha256": {
+        "config.json": "f12d4146cc9995a218ec1842a7f64fdaf908dade03eedc48cfd0a9ca4a642dac",
+        "generation_config.json": "b11865270fbffca0ff39067c2546f83ccc7b2d51266a4d3af117b5fa4aed0953",
+        "model.safetensors": "b8cdff5356fa3417334acb1bc31bb58fc8d5f7e1e66e843660090612263772ed",
+        "special_tokens_map.json": "65d84a9271d68f1230ab99518c00f0f7eaef95c7b363001595ba6fa662d434b1",
+        "spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+        "tokenizer.json": "71c33c3bf57bf2e19b4f8ac686ad8d182a79f7cd1a4921889437c453420223f1",
+        "tokenizer_config.json": "536712172825145ed949ec41033d3b91683eca709bf575b3d03d7763ba47f2f9"
+      }
+    },
+    "entity_t5_small": {
+      "mode": "entity_t5_small",
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "trainable_params": 60506624,
+      "train_examples": 6000,
+      "val_examples": 512,
+      "best_epoch": 2,
+      "best_val_nll": 3.3650532135097055,
+      "total_seconds": 313.0,
+      "peak_vram_mb": 2037.85,
+      "config": {
+        "base_model": "google-t5/t5-small",
+        "base_revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+        "seed": 20261206,
+        "t5_input_tokens": 512,
+        "target_tokens": 32,
+        "epochs": 2,
+        "batch_size": 8,
+        "gradient_accumulation": 2,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "warmup_fraction": 0.05,
+        "max_grad_norm": 1.0,
+        "evaluation_batch_size": 16
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_nll": 3.9587292766845867,
+          "val_nll": 3.38901775508705,
+          "val_ppl": 29.63682734590957,
+          "seconds": 123.09,
+          "selected": true
+        },
+        {
+          "epoch": 2,
+          "train_nll": 3.5121464156873294,
+          "val_nll": 3.3650532135097055,
+          "val_ppl": 28.935036992955393,
+          "seconds": 188.98,
+          "selected": true
+        }
+      ],
+      "checkpoint_sha256": {
+        "config.json": "f12d4146cc9995a218ec1842a7f64fdaf908dade03eedc48cfd0a9ca4a642dac",
+        "generation_config.json": "b11865270fbffca0ff39067c2546f83ccc7b2d51266a4d3af117b5fa4aed0953",
+        "model.safetensors": "f443267d2a53db56e482ef1a07bf08e5a7de877e129d628fcd24e32790488d5e",
+        "special_tokens_map.json": "65d84a9271d68f1230ab99518c00f0f7eaef95c7b363001595ba6fa662d434b1",
+        "spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+        "tokenizer.json": "71c33c3bf57bf2e19b4f8ac686ad8d182a79f7cd1a4921889437c453420223f1",
+        "tokenizer_config.json": "536712172825145ed949ec41033d3b91683eca709bf575b3d03d7763ba47f2f9"
+      }
+    }
+  },
+  "ablation_results": [
+    {
+      "model": "vanilla_t5_small",
+      "decoding": "greedy",
+      "selection_objective": 0.31838,
+      "metrics": {
+        "rouge1": 0.15083,
+        "rouge2": 0.04293,
+        "rougeL": 0.14916,
+        "word_count": 2.88281,
+        "entity_salience_recall": 0.09067,
+        "stemmed_content_grounding": 0.68634,
+        "is_generic_cliche": 0.25781,
+        "semantic_ref_sim": 0.3788,
+        "nli_entailment": 0.58315,
+        "nli_contradiction": 0.16825,
+        "nli_contradicted_flag": 0.15625,
+        "faith_audit_score": 0.4312
+      }
+    },
+    {
+      "model": "vanilla_t5_small",
+      "decoding": "beam4_mle",
+      "selection_objective": 0.31402,
+      "metrics": {
+        "rouge1": 0.13216,
+        "rouge2": 0.04278,
+        "rougeL": 0.13106,
+        "word_count": 2.64648,
+        "entity_salience_recall": 0.10046,
+        "stemmed_content_grounding": 0.67272,
+        "is_generic_cliche": 0.32031,
+        "semantic_ref_sim": 0.35804,
+        "nli_entailment": 0.58737,
+        "nli_contradiction": 0.18762,
+        "nli_contradicted_flag": 0.17383,
+        "faith_audit_score": 0.43599
+      }
+    },
+    {
+      "model": "vanilla_t5_small",
+      "decoding": "rerank_light",
+      "selection_objective": 0.36027,
+      "metrics": {
+        "rouge1": 0.14028,
+        "rouge2": 0.04601,
+        "rougeL": 0.13839,
+        "word_count": 2.77344,
+        "entity_salience_recall": 0.12201,
+        "stemmed_content_grounding": 0.76898,
+        "is_generic_cliche": 0.19531,
+        "semantic_ref_sim": 0.37694,
+        "nli_entailment": 0.68897,
+        "nli_contradiction": 0.10163,
+        "nli_contradicted_flag": 0.08398,
+        "faith_audit_score": 0.5082
+      }
+    },
+    {
+      "model": "vanilla_t5_small",
+      "decoding": "rerank_balanced",
+      "selection_objective": 0.38036,
+      "metrics": {
+        "rouge1": 0.14617,
+        "rouge2": 0.04689,
+        "rougeL": 0.14385,
+        "word_count": 2.79492,
+        "entity_salience_recall": 0.13162,
+        "stemmed_content_grounding": 0.7946,
+        "is_generic_cliche": 0.1543,
+        "semantic_ref_sim": 0.38139,
+        "nli_entailment": 0.74014,
+        "nli_contradiction": 0.09387,
+        "nli_contradicted_flag": 0.07812,
+        "faith_audit_score": 0.53803
+      }
+    },
+    {
+      "model": "vanilla_t5_small",
+      "decoding": "rerank_strict",
+      "selection_objective": 0.38934,
+      "metrics": {
+        "rouge1": 0.14544,
+        "rouge2": 0.04806,
+        "rougeL": 0.14335,
+        "word_count": 2.81055,
+        "entity_salience_recall": 0.13812,
+        "stemmed_content_grounding": 0.81234,
+        "is_generic_cliche": 0.13086,
+        "semantic_ref_sim": 0.38464,
+        "nli_entailment": 0.76262,
+        "nli_contradiction": 0.09052,
+        "nli_contradicted_flag": 0.07812,
+        "faith_audit_score": 0.55333
+      }
+    },
+    {
+      "model": "entity_t5_small",
+      "decoding": "greedy",
+      "selection_objective": 0.31088,
+      "metrics": {
+        "rouge1": 0.14007,
+        "rouge2": 0.03526,
+        "rougeL": 0.13954,
+        "word_count": 2.70508,
+        "entity_salience_recall": 0.0861,
+        "stemmed_content_grounding": 0.67124,
+        "is_generic_cliche": 0.30664,
+        "semantic_ref_sim": 0.36284,
+        "nli_entailment": 0.57101,
+        "nli_contradiction": 0.16523,
+        "nli_contradicted_flag": 0.15234,
+        "faith_audit_score": 0.4251
+      }
+    },
+    {
+      "model": "entity_t5_small",
+      "decoding": "beam4_mle",
+      "selection_objective": 0.31254,
+      "metrics": {
+        "rouge1": 0.1398,
+        "rouge2": 0.04068,
+        "rougeL": 0.13868,
+        "word_count": 2.60156,
+        "entity_salience_recall": 0.09644,
+        "stemmed_content_grounding": 0.68923,
+        "is_generic_cliche": 0.33398,
+        "semantic_ref_sim": 0.3659,
+        "nli_entailment": 0.5697,
+        "nli_contradiction": 0.17413,
+        "nli_contradicted_flag": 0.15625,
+        "faith_audit_score": 0.42845
+      }
+    },
+    {
+      "model": "entity_t5_small",
+      "decoding": "rerank_light",
+      "selection_objective": 0.36571,
+      "metrics": {
+        "rouge1": 0.14732,
+        "rouge2": 0.04365,
+        "rougeL": 0.14602,
+        "word_count": 2.75781,
+        "entity_salience_recall": 0.11706,
+        "stemmed_content_grounding": 0.79671,
+        "is_generic_cliche": 0.18555,
+        "semantic_ref_sim": 0.37998,
+        "nli_entailment": 0.68939,
+        "nli_contradiction": 0.09561,
+        "nli_contradicted_flag": 0.07812,
+        "faith_audit_score": 0.51217
+      }
+    },
+    {
+      "model": "entity_t5_small",
+      "decoding": "rerank_balanced",
+      "selection_objective": 0.38293,
+      "metrics": {
+        "rouge1": 0.14974,
+        "rouge2": 0.04579,
+        "rougeL": 0.14869,
+        "word_count": 2.76953,
+        "entity_salience_recall": 0.1203,
+        "stemmed_content_grounding": 0.81689,
+        "is_generic_cliche": 0.1582,
+        "semantic_ref_sim": 0.37936,
+        "nli_entailment": 0.74069,
+        "nli_contradiction": 0.08566,
+        "nli_contradicted_flag": 0.07031,
+        "faith_audit_score": 0.5391
+      }
+    },
+    {
+      "model": "entity_t5_small",
+      "decoding": "rerank_strict",
+      "selection_objective": 0.3907,
+      "metrics": {
+        "rouge1": 0.147,
+        "rouge2": 0.04797,
+        "rougeL": 0.14594,
+        "word_count": 2.77344,
+        "entity_salience_recall": 0.12637,
+        "stemmed_content_grounding": 0.82861,
+        "is_generic_cliche": 0.14062,
+        "semantic_ref_sim": 0.37752,
+        "nli_entailment": 0.7652,
+        "nli_contradiction": 0.08179,
+        "nli_contradicted_flag": 0.06641,
+        "faith_audit_score": 0.55386
+      }
+    }
+  ]
+}
