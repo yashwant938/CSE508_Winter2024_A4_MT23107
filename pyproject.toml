@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "review-summarizer"
+version = "2.0.0"
+description = "Faithfulness-aware product review summarization, multi-signal automated evaluation (FaithAudit), and entity-guided reranking on Amazon Fine Food Reviews."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+  { name = "Yashwant Singh Rana" }
+]
+keywords = [
+  "nlp",
+  "summarization",
+  "faithfulness",
+  "hallucination-detection",
+  "t5",
+  "gpt2",
+  "nli",
+  "evaluation"
+]
+dependencies = [
+  "torch>=2.2.0",
+  "transformers>=4.46.0,<5.0.0",
+  "numpy>=1.26.0",
+  "pandas>=2.1.0",
+  "scikit-learn>=1.4.0",
+  "scipy>=1.11.0",
+  "matplotlib>=3.8.0",
+  "Pillow>=10.0.0",
+  "sentencepiece>=0.2.0",
+  "safetensors>=0.4.0",
+]
+
+[project.optional-dependencies]
+media = [
+  "imageio>=2.34.0",
+  "imageio-ffmpeg>=0.5.0",
+]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+review-summarizer = "review_summarizer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["review_summarizer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]

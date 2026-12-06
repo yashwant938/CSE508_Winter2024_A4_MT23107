@@ -6,5 +6,8 @@ runs/
 *.pt
 *.zip
 .hf-cache/
+*.egg-info/
+dist/
+build/
 
 !demo/review-lab.zip
