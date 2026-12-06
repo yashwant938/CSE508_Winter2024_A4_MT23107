@@ -138,8 +138,8 @@ def _plot_calibration(repo_root: Path, out_dir: Path) -> Path:
     ax2.set_yticklabels(labels)
     ax2.invert_yaxis()
     ax2.set_xlim(min(-0.35, min(rhos) - 0.12), max(0.85, max(rhos) + 0.14))
-    ax2.set_xlabel("Spearman Rank Correlation (ρ) with Preserved Product Facts")
-    ax2.set_title("Automated Metric Correlation with Detail Coverage (n=72)")
+    ax2.set_xlabel("Spearman Rank Correlation (ρ) with Preserved Facts")
+    ax2.set_title("Fact-Preservation Correlation (n=72)")
     ax2.grid(True, axis="x")
     for bar, rho in zip(bars, rhos):
         offset = 0.02 if rho >= 0 else -0.02
@@ -170,24 +170,32 @@ def _plot_decoupling(repo_root: Path, out_dir: Path) -> Path:
     cbar.set_label("NLI Contradiction Prob", color=TEXT)
     cbar.ax.yaxis.set_tick_params(color=MUTED)
 
-    # Highlight Row 38556 (Torani syrup pump) and Row 12239 (Dog treats illness)
+    # Highlight real documented failure cases from recorded GPT-2 / T5-small outputs
     by_row = {int(ex["source_row"]): ex for ex in phase_a["examples"]}
-    for rid, tag, dx, dy in [
-        (38556, "Row 38556: 'Great syrup'\n(Ref: SYRUP PUMP, ROUGE-L=0.50)", -0.34, 0.24),
-        (12239, "Row 12239: 'My dog loves them'\n(Treats made dog ill!)", 0.14, 0.14),
-    ]:
-        if rid in by_row:
-            m = by_row[rid]["systems"]["t5_beam1"]
-            ax1.scatter([m["rougeL"]], [m["faith_audit_score"]], s=95, facecolors="none", edgecolors=CORAL, linewidths=2.2, zorder=5)
-            ax1.annotate(
-                tag,
-                xy=(m["rougeL"], m["faith_audit_score"]),
-                xytext=(max(0.02, min(0.58, m["rougeL"] + dx)), max(0.04, min(0.88, m["faith_audit_score"] + dy))),
-                fontsize=8.5,
-                color=TEXT,
-                bbox=dict(boxstyle="round,pad=0.35", facecolor="#1f2937", edgecolor=CORAL, alpha=0.95),
-                arrowprops=dict(arrowstyle="->", color=CORAL, lw=1.4),
-            )
+    if 38556 in by_row:
+        m = by_row[38556]["systems"]["t5_beam1"]
+        ax1.scatter([m["rougeL"]], [m["faith_audit_score"]], s=105, facecolors="none", edgecolors=CORAL, linewidths=2.2, zorder=5)
+        ax1.annotate(
+            f"Row 38556 (T5-PR#2): '{m['prediction']}'\nRef: SYRUP PUMP | ROUGE-L={m['rougeL']:.2f}",
+            xy=(m["rougeL"], m["faith_audit_score"]),
+            xytext=(0.14, 0.84),
+            fontsize=8.3,
+            color=TEXT,
+            bbox=dict(boxstyle="round,pad=0.35", facecolor="#1f2937", edgecolor=CORAL, alpha=0.95),
+            arrowprops=dict(arrowstyle="->", color=CORAL, lw=1.4),
+        )
+    if 12239 in by_row:
+        mg = by_row[12239]["systems"]["gpt2"]
+        ax1.scatter([mg["rougeL"]], [mg["faith_audit_score"]], s=105, facecolors="none", edgecolors=AMBER, linewidths=2.2, zorder=5)
+        ax1.annotate(
+            f"Row 12239 (GPT-2): '{mg['prediction']}'\nDog got sick! | NLI Contra={mg['nli_contradiction']:.2f}",
+            xy=(mg["rougeL"], mg["faith_audit_score"]),
+            xytext=(0.16, 0.36),
+            fontsize=8.3,
+            color=TEXT,
+            bbox=dict(boxstyle="round,pad=0.35", facecolor="#1f2937", edgecolor=AMBER, alpha=0.95),
+            arrowprops=dict(arrowstyle="->", color=AMBER, lw=1.4),
+        )
 
     ax1.set_title("Why ROUGE-L Fails: Recorded T5-small on Fresh Test (n=512)")
     ax1.set_xlabel("ROUGE-L F1 vs. Reference Title")
@@ -357,10 +365,12 @@ def _plot_holdout_benchmark(repo_root: Path, out_dir: Path) -> Path:
         ax.barh(y, means, xerr=[lo_err, hi_err], color=bar_colors, height=0.62, ecolor=TEXT, capsize=3, edgecolor="#0b0f17")
         ax.set_title(title)
         ax.grid(True, axis="x")
-        for yi, m in zip(y, means):
+        max_right = max(m + he for m, he in zip(means, hi_err))
+        pad = max_right * 0.03 + (0.3 if scale == 100.0 else 0.004)
+        for yi, m, he in zip(y, means, hi_err):
             fmt = f"{m:.1f}%" if scale == 100.0 else f"{m:.3f}"
-            ax.text(m + (max(means) * 0.04 + 0.005), yi, fmt, va="center", ha="left", fontsize=8.5, fontweight="bold")
-        ax.set_xlim(0, max(means) * 1.28 + (1.0 if scale == 100.0 else 0.03))
+            ax.text(m + he + pad, yi, fmt, va="center", ha="left", fontsize=8.5, fontweight="bold")
+        ax.set_xlim(0, max_right * 1.28 + (1.4 if scale == 100.0 else 0.03))
 
     axes[0].set_yticks(y)
     axes[0].set_yticklabels(labels, fontsize=9.5)
@@ -379,7 +389,7 @@ def _plot_latency(repo_root: Path, out_dir: Path) -> Path:
     rows = bench["benchmarks"]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.0), dpi=200)
-    labels = [f"{r['device'].upper()}\nb={r['num_beams']}, bs={r['batch_size']}" for r in rows]
+    labels = [f"{r['device'].upper()}\nb{r['num_beams']}\nbs{r['batch_size']}" for r in rows]
     tput = [r["throughput_ex_per_sec"] for r in rows]
     p50 = [r["p50_ms_per_example"] for r in rows]
     p95 = [r["p95_ms_per_example"] for r in rows]

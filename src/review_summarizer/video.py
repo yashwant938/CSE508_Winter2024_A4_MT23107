@@ -185,8 +185,8 @@ def _slide_spotlight(posthoc: dict[str, Any], phase_a: dict[str, Any]) -> Image.
     by_row_p = {int(ex["source_row"]): ex for ex in posthoc["spotlight_24_audited_rows"]}
 
     cases = [
-        (38556, "Case 1 · Row #38556 — Product Identity Collapse", TEAL),
-        (12239, "Case 2 · Row #12239 — Sentiment Polarity Contradiction", CORAL),
+        (36764, "Case 1 · Row #36764 — Attribute Meaning Reversal Fixed", TEAL),
+        (12239, "Case 2 · Row #12239 — Polarity Contradiction Intercepted", CORAL),
     ]
     for idx, (rid, heading, accent) in enumerate(cases):
         x0 = 48 + idx * 604
@@ -216,7 +216,7 @@ def _slide_spotlight(posthoc: dict[str, Any], phase_a: dict[str, Any]) -> Image.
                 f"ROUGE-L: {m['rougeL']:.3f}  |  Entity Salience: {m['entity_salience_recall']:.3f}  |  "
                 f"NLI Contra: {m['nli_contradiction']:.2f}  |  FaithAudit: {m['faith_audit_score']:.3f}"
             )
-            draw.text((x0 + 30, y + 63), stat, font=_font(12.5 if hasattr(ImageFont, "x") else 13, mono=True), fill=MUTED)
+            draw.text((x0 + 30, y + 63), stat, font=_font(13, mono=True), fill=MUTED)
             y += 102
     return img
 
